@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comercial Connect TV</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: white;
+        }
+
+        /* ===== SPLASH SCREEN ===== */
+        #splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .logo-splash {
+            width: 80%;
+            max-width: 300px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.05); filter: brightness(1.3); }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+
+        /* ===== CARDS DOS CANAIS ===== */
+        .canal-card {
+            background: linear-gradient(145deg, #1e1e2f, #151522);
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .canal-card:hover {
+            border-color: #e63946;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.2);
+        }
+
+        /* ===== PLAYER ===== */
+        #videoPlayer {
+            width: 100%;
+            height: 100%;
+            display: none;
+        }
+
+        .fechar-player {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+        }
+
+        .categoria-titulo {
+            background: linear-gradient(90deg, transparent, #e63946, transparent);
+            padding: 10px;
+            text-align: center;
+            margin: 25px 0 10px 0;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TELA DE ABERTURA -->
+    <div id="splash">
+        <img src="https://i.imgur.com/YZwXQPL.png" alt="Comercial Connect" class="logo-splash">
+        <p class="mt-6 text-gray-400 text-lg">📺 CARREGANDO CANAIS...</p>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="bg-gradient-to-r from-red-700 to-red-900 p-4 shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <img src="https://i.imgur.com/YZwXQPL.png" alt="Logo" class="h-10">
+            <h1 class="text-xl font-bold">COMERCIAL CONNECT TV</h1>
+            <i class="fas fa-tv text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- LISTA DE CANAIS -->
+    <main class="max-w-6xl mx-auto p-4" id="listaCanais">
+
+        <!-- ============= CANAIS ABERTOS ============= -->
+        <div class="categoria-titulo">📡 CANAIS ABERTOS</div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/globo_br/br.m3u8')">
+                <img src="https://logodetimes.com/uploads/logo-rede-globo/logo-rede-globo-4096.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">GLOBO</h3>
+                <span class="text-green-400 text-sm">🔴 AO VIVO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/sbt_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/SBT_2021.svg/1200px-SBT_2021.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">SBT</h3>
+                <span class="text-green-400 text-sm">🔴 AO VIVO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/record_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/RecordTV_logo_2016.svg/1200px-RecordTV_logo_2016.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">RECORD</h3>
+                <span class="text-green-400 text-sm">🔴 AO VIVO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/band_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Bandeirantes_logo_2011.svg/1200px-Bandeirantes_logo_2011.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">BAND</h3>
+                <span class="text-green-400 text-sm">🔴 AO VIVO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/bandnews_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/BandNews_logo_2010.svg/1200px-BandNews_logo_2010.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">BAND NEWS</h3>
+                <span class="text-green-400 text-sm">🔴 AO VIVO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/cultura_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/TV_Cultura_logo.svg/1200px-TV_Cultura_logo.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">CULTURA</h3>
+                <span class="text-green-400 text-sm">🔴 AO VIVO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/gaucha_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/TV_Gaucha_logo.svg/1200px-TV_Gaucha_logo.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">TV GAÚCHA</h3>
+                <span class="text-green-400 text-sm">🔴 AO VIVO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/tve_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/TV_Educativa_logo.svg/1200px-TV_Educativa_logo.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">TV E</h3>
+                <span class="text-green-400 text-sm">🔴 AO VIVO</span>
+            </div>
+        </div>
+
+        <!-- ============= FILMES E SÉRIES ============= -->
+        <div class="categoria-titulo">🎬 FILMES E SÉRIES</div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/tnt_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TNT_Brasil_logo.svg/1200px-TNT_Brasil_logo.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">TNT</h3>
+                <span class="text-green-400 text-sm">🎬 FILMES</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/space_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Space_Brasil_2021.svg/1200px-Space_Brasil_2021.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">SPACE</h3>
+                <span class="text-green-400 text-sm">🎬 AÇÃO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/premiere_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Canal_Premiere_logo.svg/1200px-Canal_Premiere_logo.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">PREMIERE</h3>
+                <span class="text-green-400 text-sm">🎬 ESTREIAS</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/telecine_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Telecine_logo_2020.svg/1200px-Telecine_logo_2020.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">TELECINE</h3>
+                <span class="text-green-400 text-sm">🎬 CINEMA</span>
+            </div>
+        </div>
+
+        <!-- ============= ESPORTES ============= -->
+        <div class="categoria-titulo">⚽ ESPORTES</div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/espn_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/ESPN_Brasil_logo.svg/1200px-ESPN_Brasil_logo.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">ESPN</h3>
+                <span class="text-green-400 text-sm">⚽ AO VIVO</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/sportv_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/SporTV_logo_2017.svg/1200px-SporTV_logo_2017.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">SPORTV</h3>
+                <span class="text-green-400 text-sm">⚽ FUTEBOL</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/bandsports_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/BandSports_logo_2016.svg/1200px-BandSports_logo_2016.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">BAND SPORTS</h3>
+                <span class="text-green-400 text-sm">🏆 ESPORTES</span>
+            </div>
+        </div>
+
+        <!-- ============= INFANTIL ============= -->
+        <div class="categoria-titulo">👶 DESENHOS E INFANTIL</div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/cartoonnetwork_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_logo_%282010%29.svg/1200px-Cartoon_Network_logo_%282010%29.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">CARTOON NETWORK</h3>
+                <span class="text-green-400 text-sm">👧👦</span>
+            </div>
+
+            <div class="canal-card rounded-xl p-4 text-center" onclick="abrirCanal('https://live.hdslb.com/hls/discoverykids_br/br.m3u8')">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Discovery_Kids_logo_2021.svg/1200px-Discovery_Kids_logo_2021.svg.png" class="h-16 mx-auto mb-2">
+                <h3 class="font-bold">DISCOVERY KIDS</h3>
+                <span class="
